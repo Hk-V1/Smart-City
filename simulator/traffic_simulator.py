@@ -12,8 +12,9 @@ from datetime import datetime, timezone
 from dataclasses import dataclass, asdict
 from typing import Optional
 from kafka import KafkaProducer
+import os
 
-KAFKA_BOOTSTRAP = "localhost:9092"
+KAFKA_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "localhost:9092")
 TOPIC = "traffic_stream"
 
 # City zones with base traffic characteristics

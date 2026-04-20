@@ -15,7 +15,9 @@ from datetime import datetime
 from typing import Optional
 
 # ── Config ────────────────────────────────────────────────────────────────────
-API_BASE = "http://localhost:8080/api/v1"
+import os
+
+API_BASE = os.getenv("API_BASE", "http://localhost:8080/api/v1")
 REFRESH_INTERVAL = 5  # seconds
 
 st.set_page_config(

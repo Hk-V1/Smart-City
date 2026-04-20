@@ -107,7 +107,7 @@ services:
       POSTGRES_DB: smartcity
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ../db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
     networks:
       - smartcity-net
     healthcheck:
@@ -119,7 +119,7 @@ services:
   # ── Python Simulators ─────────────────────────────────────────────────────
   simulator:
     build:
-      context: ./simulator
+      context: ../simulator
       dockerfile: Dockerfile
     container_name: smartcity-simulator
     depends_on:
@@ -134,7 +134,7 @@ services:
   # ── Go Backend ────────────────────────────────────────────────────────────
   go-backend:
     build:
-      context: ./go_backend
+      context: ../go_backend
       dockerfile: Dockerfile
     container_name: smartcity-backend
     depends_on:
@@ -161,7 +161,7 @@ services:
   # ── Streamlit Dashboard ───────────────────────────────────────────────────
   dashboard:
     build:
-      context: ./dashboard
+      context: ../dashboard
       dockerfile: Dockerfile
     container_name: smartcity-dashboard
     depends_on:
